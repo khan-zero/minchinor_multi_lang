@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #2d3748; /* Dark gray */
+            color: #cbd5e0; /* Light gray */
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 1.5rem;
+        }
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .sidebar a:hover {
+            background-color: #4a5568; /* Lighter dark gray */
+            color: #ffffff;
+        }
+        .sidebar a.active {
+            background-color: #4299e1; /* Blue */
+            color: #ffffff;
+        }
+        .content-area {
+            margin-left: 250px;
+            padding: 1.5rem;
+        }
+        .messages {
+            list-style: none;
+            padding: 0;
+        }
+        .messages li {
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0.375rem;
+        }
+        .messages .success {
+            background-color: #d1fae5; /* Green-100 */
+            color: #065f46; /* Green-800 */
+        }
+        .messages .error {
+            background-color: #fee2e2; /* Red-100 */
+            color: #991b1b; /* Red-800 */
+        }
+        .messages .info {
+            background-color: #e0f2fe; /* Blue-100 */
+            color: #0c4a6e; /* Blue-800 */
+        }
+        .errorlist {
+            list-style: none;
+            padding: 0;
+            margin: 0.5rem 0 0 0;
+            font-size: 0.875rem;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="sidebar shadow-lg">
+        <div class="px-6 mb-8">
+            <h2 class="text-2xl font-bold text-white">Admin Panel</h2>
+        </div>
+        <nav>
+            <a href="{% url 'dashboard:dashboard_home' %}" class="{% if request.resolver_match.view_name == 'dashboard:dashboard_home' %}active{% endif %}">
+                <i class="fas fa-home mr-3"></i> Bosh Sahifa
+            </a>
+            <a href="{% url 'dashboard:hero_section_list' %}" class="{% if 'hero_section' in request.resolver_match.view_name %}active{% endif %}">
+                <i class="fas fa-images mr-3"></i> Hero Sections
+            </a>
+            <a href="{% url 'dashboard:profession_list' %}" class="{% if 'profession' in request.resolver_match.view_name %}active{% endif %}">
+                <i class="fas fa-graduation-cap mr-3"></i> Yo'nalishlar
+            </a>
+            <a href="{% url 'dashboard:news_list' %}" class="{% if 'news' in request.resolver_match.view_name %}active{% endif %}">
+                <i class="fas fa-newspaper mr-3"></i> Yangiliklar
+            </a>
+            <a href="{% url 'dashboard:about_us_list' %}" class="{% if 'about_us' in request.resolver_match.view_name %}active{% endif %}">
+                <i class="fas fa-info-circle mr-3"></i> Biz haqimizda
+            </a>
+            <a href="{% url 'dashboard:advantage_list' %}" class="{% if 'advantage' in request.resolver_match.view_name %}active{% endif %}">
+                <i class="fas fa-star mr-3"></i> Afzalliklar
+            </a>
+            <a href="{% url 'dashboard:contact_info_list' %}" class="{% if 'contact_info' in request.resolver_match.view_name %}active{% endif %}">
+                <i class="fas fa-address-book mr-3"></i> Bog'lanish
+            </a>
+            <a href="{% url 'dashboard:registration_list' %}" class="{% if 'registration' in request.resolver_match.view_name %}active{% endif %}">
+                <i class="fas fa-user-check mr-3"></i> Ro'yxatdan o'tganlar
+            </a>
+            {% if user.is_superuser %}
+            <a href="{% url 'dashboard:user_list' %}" class="{% if 'user_list' in request.resolver_match.view_name %}active{% endif %}">
+                <i class="fas fa-users mr-3"></i> Foydalanuvchilar
+            </a>
+            <a href="{% url 'dashboard:create_dashboard_user' %}" class="{% if request.resolver_match.view_name == 'dashboard:create_dashboard_user' %}active{% endif %}">
+                <i class="fas fa-user-plus mr-3"></i> Foydalanuvchi yaratish
+            </a>
+            {% endif %}
+            <a href="{% url 'dashboard:dashboard_logout' %}" class="">
+                <i class="fas fa-sign-out-alt mr-3"></i> Chiqish
+            </a>
+        </nav>
+    </div>
+
+    <div class="content-area">
+        <header class="flex justify-between items-center bg-white p-6 rounded-lg shadow-md mb-6">
+            <h1 class="text-2xl font-semibold text-gray-800">{% block page_title %}{% endblock %}</h1>
+            <div>
+                <span class="text-gray-600">Xush kelibsiz, {{ user.username }}</span>
+            </div>
+        </header>
+
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <script>
+        // More robust active link highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.sidebar a');
+            const homeUrl = "{% url 'dashboard:dashboard_home' %}";
+
+            navLinks.forEach(link => {
+                const linkPath = link.getAttribute('href');
+                // Special case for home to avoid highlighting all other links
+                if (linkPath === homeUrl && currentPath === homeUrl) {
+                    link.classList.add('active');
+                    return;
+                }
+                // Check if the current path starts with the link's path, but is not the home page
+                if (linkPath !== homeUrl && currentPath.startsWith(linkPath)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

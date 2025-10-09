@@ -1,0 +1,39 @@
+{% extends 'dashboard_app/base_dashboard.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}"Biz Haqimizda" Ma'lumotini Tahrirlash{% else %}"Biz Haqimizda" Ma'lumoti Yaratish{% endif %}
+{% endblock %}
+
+{% block page_title %}
+    {% if form.instance.pk %}"Biz Haqimizda" Ma'lumotini Tahrirlash{% else %}"Biz Haqimizda" Ma'lumoti Yaratish{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow-md w-full max-w-2xl mx-auto">
+    <form method="post" enctype="multipart/form-data" class="space-y-4">
+        {% csrf_token %}
+        {% for field in form %}
+            <div>
+                <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ field.label }}:</label>
+                <div class="mt-1">
+                    {{ field }}
+                </div>
+                {% if field.help_text %}
+                    <p class="mt-2 text-sm text-gray-500">{{ field.help_text }}</p>
+                {% endif %}
+                {% if field.errors %}
+                    <ul class="errorlist">
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md transition-colors duration-300">
+            {% if form.instance.pk %}Yangilash{% else %}Yaratish{% endif %}
+        </button>
+        <a href="{% url 'dashboard:about_us_list' %}" class="ml-4 text-gray-600 hover:text-gray-900">Bekor qilish</a>
+    </form>
+</div>
+{% endblock %}

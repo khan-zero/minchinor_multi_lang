@@ -1,0 +1,26 @@
+{% extends 'kolej_app/base.html' %}
+{% load static %}
+
+{% block title %}Yangi o'quv laboratoriyasi ochildi - Quva tumani Politexnikumi{% endblock %}
+
+{% block content %}
+    <main class="py-20 sm:py-28">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <article class="bg-white rounded-2xl shadow-xl shadow-gray-200/50 overflow-hidden">
+                <img src="{% static 'kolej_app/images/news2.jpg' %}" alt="Yangi kompyuter laboratoriyasi" class="w-full h-80 object-cover">
+                <div class="p-8 md:p-10">
+                    <p class="text-sm text-gray-500"><time datetime="2025-10-04">4 Oktyabr, 2025</time></p>
+                    <h1 class="mt-2 text-3xl font-extrabold text-gray-900 leading-tight">Yangi o'quv laboratoriyasi ochildi</h1>
+                    <div class="mt-6 text-lg text-gray-700 leading-relaxed prose prose-blue max-w-none">
+                        <p>"Kiberxavfsizlik" yo'nalishi uchun maxsus mo'ljallangan yangi o'quv laboratoriyasi ishga tushirildi. Xona eng so'nggi rusumdagi kompyuterlar bilan to'liq jihozlangan.</p>
+                        <p>Ushbu laboratoriya talabalarga kiberxavfsizlik bo'yicha amaliy ko'nikmalarni egallash, real hayotiy ssenariylarni simulyatsiya qilish va zamonaviy himoya vositalarini o'rganish imkonini beradi. Bu esa ularning kelajakdagi kasbiy faoliyatida muhim ahamiyat kasb etadi.</p>
+                        <p>Laboratoriyada o'tkaziladigan mashg'ulotlar talabalarning nazariy bilimlarini amaliyot bilan mustahkamlashga yordam beradi va ularni mehnat bozoriga tayyorlashda muhim rol o'ynaydi.</p>
+                    </div>
+                    <div class="mt-10 pt-6 border-t border-gray-200 flex justify-between items-center">
+                        <a href="{% url 'kolej_app:news_list' %}" class="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-300 ease-in-out">&larr; Barcha yangiliklarga qaytish</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+{% endblock %}

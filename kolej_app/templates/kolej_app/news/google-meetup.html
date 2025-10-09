@@ -1,0 +1,29 @@
+{% extends 'kolej_app/base.html' %}
+{% load static %}
+
+{% block title %}"Google" kompaniyasi mutaxassisi bilan uchrashuv - Quva tumani Politexnikumi{% endblock %}
+
+{% block content %}
+    <main class="py-20 sm:py-28">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <article class="bg-white rounded-2xl shadow-xl shadow-gray-200/50 overflow-hidden">
+                <img src="{% static 'kolej_app/images/news3.jpg' %}" alt="Google mutaxassisi bilan uchrashuv" class="w-full h-80 object-cover">
+                <div class="p-8 md:p-10">
+                    <p class="text-sm text-gray-500"><time datetime="2025-09-28">28 Sentyabr, 2025</time></p>
+                    <h1 class="mt-2 text-3xl font-extrabold text-gray-900 leading-tight">"Google" kompaniyasi mutaxassisi bilan uchrashuv (Video)</h1>
+                    <div class="mt-6 text-lg text-gray-700 leading-relaxed prose prose-blue max-w-none">
+                        <p>Kollejimizga "Google" kompaniyasining Yevropa ofisida faoliyat yurituvchi vatandoshimiz B.Karimov tashrif buyurdi. Uchrashuvdan videolavhani tomosha qiling.</p>
+                        <p>Uchrashuv davomida B.Karimov talabalarga zamonaviy IT sohasidagi so'nggi tendensiyalar, Google'dagi ish tajribasi va muvaffaqiyatga erishish sirlari haqida gapirib berdi. Talabalar o'zlarini qiziqtirgan savollarga javob olishdi ve kelajakdagi faoliyatlari uchun qimmatli maslahatlar oldilar.</p>
+                        <div class="mt-8 aspect-video">
+                            <iframe class="w-full h-full rounded-lg shadow-lg" src="https://www.youtube.com/embed/your-video-id" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p class="mt-6">Ushbu uchrashuv talabalarimiz uchun katta motivatsiya manbai bo'ldi va ularning IT sohasiga bo'lgan qiziqishini yanada oshirdi. Kelajakda ham bunday tadbirlarni tashkil etishni rejalashtirganmiz.</p>
+                    </div>
+                    <div class="mt-10 pt-6 border-t border-gray-200 flex justify-between items-center">
+                        <a href="{% url 'kolej_app:news_list' %}" class="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-300 ease-in-out">&larr; Barcha yangiliklarga qaytish</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+{% endblock %}

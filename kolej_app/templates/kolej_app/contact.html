@@ -1,0 +1,55 @@
+{% extends 'kolej_app/base.html' %}
+{% load static %}
+
+{% block title %}Bog'lanish - Quva tumani Politexnikumi{% endblock %}
+
+{% block content %}
+    <main class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">Biz bilan Bog'lanish</h1>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">Savol va takliflaringiz bo'lsa, biz bilan bog'laning. Sizni eshitishdan doim mamnunmiz.</p>
+            </div>
+
+            {% if contact_info %}
+            <div class="mt-20 max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-lg hover:shadow-gray-200/80 transition-shadow duration-300 ease-in-out">
+                        <h3 class="text-xl font-semibold text-gray-800 flex items-center"><span class="text-2xl mr-4 text-orange-500">📍</span> Manzilimiz</h3>
+                        <p class="mt-2 text-gray-600">{{ contact_info.address }}</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-lg hover:shadow-gray-200/80 transition-shadow duration-300 ease-in-out">
+                        <h3 class="text-xl font-semibold text-gray-800 flex items-center"><span class="text-2xl mr-4 text-orange-500">📞</span> Telefon Raqamlar</h3>
+                        <p class="mt-2 text-gray-600"><a href="tel:{{ contact_info.phone_number }}" class="hover:text-blue-600">{{ contact_info.phone_number }}</a></p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-lg hover:shadow-gray-200/80 transition-shadow duration-300 ease-in-out">
+                        <h3 class="text-xl font-semibold text-gray-800 flex items-center"><span class="text-2xl mr-4 text-orange-500">✉️</span> Elektron Pochta</h3>
+                        <p class="mt-2 text-gray-600"><a href="mailto:{{ contact_info.email }}" class="hover:text-blue-600">{{ contact_info.email }}</a></p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-lg hover:shadow-gray-200/80 transition-shadow duration-300 ease-in-out">
+                        <h3 class="text-xl font-semibold text-gray-800 flex items-center"><span class="text-2xl mr-4 text-orange-500">🌐</span> Ijtimoiy Tarmoqlar</h3>
+                        <div class="mt-2 flex space-x-4 justify-center md:justify-start">
+                            {% if contact_info.facebook_link %}
+                                <a href="{{ contact_info.facebook_link }}" class="text-gray-500 hover:text-blue-600 transition-colors duration-300"><i class="fab fa-facebook-f"></i> Facebook</a>
+                            {% endif %}
+                            {% if contact_info.instagram_link %}
+                                <a href="{{ contact_info.instagram_link }}" class="text-gray-500 hover:text-pink-600 transition-colors duration-300"><i class="fab fa-instagram"></i> Instagram</a>
+                            {% endif %}
+                            {% if contact_info.telegram_link %}
+                                <a href="{{ contact_info.telegram_link }}" class="text-gray-500 hover:text-blue-400 transition-colors duration-300"><i class="fab fa-telegram-plane"></i> Telegram</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="mt-20">
+                <h2 class="text-3xl font-bold text-gray-800 text-center">Bizning Joylashuvimiz</h2>
+                <div class="mt-8 rounded-2xl shadow-xl shadow-gray-300/80 overflow-hidden">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12192.57333523358!2d72.07185684999999!3d40.52190845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38bb00cc56893239%3A0x2f38ad237f8e4b9!2sQuva!5e0!3m2!1sen!2s!4v1678886183556!5m2!1sen!2s" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

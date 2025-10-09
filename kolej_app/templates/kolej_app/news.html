@@ -1,0 +1,33 @@
+{% extends 'kolej_app/base.html' %}
+{% load static %}
+
+{% block title %}Yangiliklar - Quva tumani Politexnikumi{% endblock %}
+
+{% block content %}
+    <main class="py-20 sm:py-28">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">Kollej Yangiliklari</h1>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">Eng so'nggi voqealar va e'lonlar bilan tanishib boring.</p>
+            </div>
+
+            <div class="mt-20 space-y-20">
+                {% for news_item in news %}
+                <article class="grid md:grid-cols-3 gap-8 items-start group">
+                    <div class="md:col-span-1">
+                        <a href="{% url 'kolej_app:news_detail' slug=news_item.slug %}">
+                            
+                        </a>
+                    </div>
+                    <div class="md:col-span-2">
+                        <p class="text-sm text-gray-500"><time datetime="{{ news_item.pub_date|date:"Y-m-d" }}">{{ news_item.pub_date|date:"d M, Y" }}</time></p>
+                        <h2 class="mt-2 text-2xl font-bold text-gray-800"><a href="{% url 'kolej_app:news_detail' slug=news_item.slug %}" class="group-hover:text-blue-600 transition-colors duration-300 ease-in-out">{{ news_item.title }}</a></h2>
+                        <p class="mt-4 text-gray-600 leading-relaxed">{{ news_item.content|truncatewords:30 }}</p>
+                        <a href="{% url 'kolej_app:news_detail' slug=news_item.slug %}" class="mt-4 inline-block font-semibold text-blue-600 group-hover:text-blue-800 transition-colors duration-300 ease-in-out">Batafsil o'qish &rarr;</a>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+{% endblock %}

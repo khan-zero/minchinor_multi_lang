@@ -1,0 +1,26 @@
+{% extends 'kolej_app/base.html' %}
+{% load static %}
+
+{% block title %}"IT-Fest 2025" tanlovi g'oliblari taqdirlandi - Quva tumani Politexnikumi{% endblock %}
+
+{% block content %}
+    <main class="py-20 sm:py-28">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <article class="bg-white rounded-2xl shadow-xl shadow-gray-200/50 overflow-hidden">
+                <img src="{% static 'kolej_app/images/news1.jpg' %}" alt="IT-Fest 2025 mukofotlash marosimi" class="w-full h-80 object-cover">
+                <div class="p-8 md:p-10">
+                    <p class="text-sm text-gray-500"><time datetime="2025-10-06">6 Oktyabr, 2025</time></p>
+                    <h1 class="mt-2 text-3xl font-extrabold text-gray-900 leading-tight">"IT-Fest 2025" tanlovi g'oliblari taqdirlandi</h1>
+                    <div class="mt-6 text-lg text-gray-700 leading-relaxed prose prose-blue max-w-none">
+                        <p>Joriy yilning 5-oktabr kuni Toshkent shahrida o'tkazilgan "IT-Fest 2025" ko'rik tanlovida kollejimizning "Dasturiy injiniring" yo'nalishi 3-bosqich o'quvchilari faxrli birinchi o'rinni egallashdi.</p>
+                        <p>Ushbu nufuzli tanlovda mamlakatimizning turli hududlaridan kelgan yosh dasturchilar o'zlarining innovatsion loyihalari bilan ishtirok etishdi. Bizning talabalarimiz tomonidan ishlab chiqilgan "Smart Agro" loyihasi hakamlar hay'ati tomonidan yuqori baholanib, g'olib deb topildi.</p>
+                        <p>G'oliblar diplom va qimmatbaho so'vg'alar bilan taqdirlandilar. Bu yutuq kollejimizning ta'lim sifatini va talabalarimizning salohiyatini yana bir bor isbotladi. Kelajakda ham talabalarimizning bunday yirik loyihalarda faol ishtirok etishlari uchun barcha sharoitlarni yaratishda davom etamiz.</p>
+                    </div>
+                    <div class="mt-10 pt-6 border-t border-gray-200 flex justify-between items-center">
+                        <a href="{% url 'kolej_app:news_list' %}" class="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-300 ease-in-out">&larr; Barcha yangiliklarga qaytish</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+{% endblock %}

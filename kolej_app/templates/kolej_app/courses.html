@@ -1,0 +1,41 @@
+{% extends 'kolej_app/base.html' %}
+{% load static %}
+
+{% block title %}Barcha Yo'nalishlar - Quva tumani Politexnikumi{% endblock %}
+
+{% block content %}
+    <main class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">Barcha Yo'nalishlar</h1>
+                <p class="mt-4 max-w-3xl mx-auto text-xl text-gray-500">Bizning politexnikumda har bir yosh o'z qiziqishiga mos sohani topa oladi. Biz ham zamonaviy raqamli kasblarni, ham hududimiz iqtisodiyoti uchun muhim bo'lgan texnik va an'anaviy sohalarni taklif etamiz.</p>
+            </div>
+
+            <div class="mt-24">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-gray-900 border-b-2 border-blue-200 pb-4 mb-10">🚀 Zamonaviy Kasblar</h2>
+                    <div class="space-y-10">
+                        {% for profession in modern_professions %}
+                        <div class="bg-blue-50/50 p-8 rounded-2xl shadow-sm hover:shadow-lg hover:shadow-blue-100 transition-all duration-300 ease-in-out">
+                            <h3 class="text-2xl font-bold text-gray-800">{{ profession.title }}</h3>
+                            <p class="mt-4 text-gray-700 leading-relaxed">{{ profession.description }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="mt-24">
+                    <h2 class="text-3xl font-extrabold text-gray-900 border-b-2 border-orange-200 pb-4 mb-10">🛠️ Texnik va An'anaviy Sohlar</h2>
+                    <div class="space-y-10">
+                        {% for profession in technical_professions %}
+                        <div class="bg-orange-50/50 p-8 rounded-2xl shadow-sm hover:shadow-lg hover:shadow-orange-100 transition-all duration-300 ease-in-out">
+                            <h3 class="text-2xl font-bold text-gray-800">{{ profession.title }}</h3>
+                            <p class="mt-4 text-gray-700 leading-relaxed">{{ profession.description }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

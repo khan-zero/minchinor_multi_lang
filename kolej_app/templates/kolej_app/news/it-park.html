@@ -1,0 +1,27 @@
+{% extends 'kolej_app/base.html' %}
+{% load static %}
+
+{% block title %}Yangi IT sohasi va IT Park ochildi! - Quva tumani Politexnikumi{% endblock %}
+
+{% block content %}
+    <main class="py-20 sm:py-28">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <article class="bg-white rounded-2xl shadow-xl shadow-gray-200/50 overflow-hidden">
+                {# Removed the img tag as the image is missing #}
+                <div class="p-8 md:p-10">
+                    <p class="text-sm text-gray-500"><time datetime="2025-10-07">7 Oktyabr, 2025</time></p>
+                    <h1 class="mt-2 text-3xl font-extrabold text-gray-900 leading-tight">Yangi IT sohasi va IT Park ochildi!</h1>
+                    <div class="mt-6 text-lg text-gray-700 leading-relaxed prose prose-blue max-w-none">
+                        <p>Quva tumani Politexnikumida katta yangilik! Bizda nafaqat yangi "Raqamli marketing" yo'nalishi ochildi, balki talabalar va yosh dasturchilar uchun zamonaviy IT Park ham o'z eshiklarini ochdi.</p>
+                        <p>IT Park eng so'nggi texnologiyalar bilan jihozlangan bo'lib, talabalarga dasturlash, veb-dizayn, mobil ilovalar yaratish va boshqa IT sohalarida amaliy ko'nikmalarni egallash imkonini beradi. Bu yerda ular tajribali mutaxassislar rahbarligida real loyihalar ustida ishlashlari mumkin.</p>
+                        <p>Yangi "Raqamli marketing" yo'nalishi esa talabalarga onlayn marketingning barcha jihatlarini, jumladan, SMM, SEO, kontent marketing va tahlilni o'rgatadi. Bu soha bugungi kunda juda talabgir bo'lib, bitiruvchilarga keng ish imkoniyatlarini ochib beradi.</p>
+                        <p>Ushbu o'zgarishlar kollejimizning ta'lim sifatini yanada oshirishga va yoshlarga zamonaviy kasblarni egallashga yordam beradi.</p>
+                    </div>
+                    <div class="mt-10 pt-6 border-t border-gray-200 flex justify-between items-center">
+                        <a href="{% url 'kolej_app:news_list' %}" class="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-300 ease-in-out">&larr; Barcha yangiliklarga qaytish</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+{% endblock %}

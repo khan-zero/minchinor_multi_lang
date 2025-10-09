@@ -1,0 +1,52 @@
+{% extends 'dashboard_app/base_dashboard.html' %}
+
+{% block title %}Boshqaruv Paneli{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold text-gray-800">Xush kelibsiz, {{ user.username }}!</h1>
+<p class="mt-4 text-gray-600">Bu sizning boshqaruv panelingiz. Veb-sayt tarkibini boshqarish uchun quyidagi bo'limlardan birini tanlang.</p>
+
+<div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Hero Section -->
+    <a href="{% url 'dashboard:hero_section_list' %}" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+        <h2 class="text-xl font-bold text-gray-800">Asosiy Qismni Boshqarish</h2>
+        <p class="mt-2 text-gray-600">Bosh sahifaning asosiy qismini tahrirlash.</p>
+    </a>
+
+    <!-- Professions -->
+    <a href="{% url 'dashboard:profession_list' %}" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+        <h2 class="text-xl font-bold text-gray-800">Yo'nalishlarni Boshqarish</h2>
+        <p class="mt-2 text-gray-600">Yo'nalishlarni qo'shish, tahrirlash yoki o'chirish.</p>
+    </a>
+
+    <!-- News -->
+    <a href="{% url 'dashboard:news_list' %}" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+        <h2 class="text-xl font-bold text-gray-800">Yangiliklarni Boshqarish</h2>
+        <p class="mt-2 text-gray-600">Yangiliklarni yaratish, tahrirlash yoki o'chirish.</p>
+    </a>
+
+    <!-- About Us -->
+    <a href="{% url 'dashboard:about_us_list' %}" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+        <h2 class="text-xl font-bold text-gray-800">"Biz Haqimizda"ni Boshqarish</h2>
+        <p class="mt-2 text-gray-600">"Biz haqimizda" sahifasi tarkibini yangilash.</p>
+    </a>
+
+    <!-- Advantages -->
+    <a href="{% url 'dashboard:advantage_list' %}" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+        <h2 class="text-xl font-bold text-gray-800">Afzalliklarni Boshqarish</h2>
+        <p class="mt-2 text-gray-600">Afzalliklar ro'yxatini boshqarish.</p>
+    </a>
+
+    <!-- Contact Info -->
+    <a href="{% url 'dashboard:contact_info_list' %}" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+        <h2 class="text-xl font-bold text-gray-800">Aloqa Ma'lumotlarini Boshqarish</h2>
+        <p class="mt-2 text-gray-600">Aloqa ma'lumotlarini yangilash.</p>
+    </a>
+
+    <!-- Registrations -->
+    <a href="{% url 'dashboard:registration_list' %}" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+        <h2 class="text-xl font-bold text-gray-800">Ro'yxatdan O'tganlarni Ko'rish</h2>
+        <p class="mt-2 text-gray-600">Talabalar ro'yxatini ko'rish.</p>
+    </a>
+</div>
+{% endblock %}
