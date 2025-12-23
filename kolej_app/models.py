@@ -1,6 +1,10 @@
 from django.db import models
 from django.utils.text import slugify
 
+class ActiveSingletonManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(is_active=True)
+
 class HeroSection(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField()
@@ -77,9 +81,12 @@ class AboutUs(models.Model):
     image = models.ImageField(upload_to='about_us_images/', blank=True, null=True)
     is_active = models.BooleanField(default=False)
 
+    objects = models.Manager() # Default manager
+    active_objects = ActiveSingletonManager() # Custom manager for active instances
+
     def save(self, *args, **kwargs):
         if self.is_active:
-            # Deactivate all other AboutUs instances
+            # Deactivate all other AboutUs instances using the default manager
             AboutUs.objects.exclude(pk=self.pk).update(is_active=False)
         super().save(*args, **kwargs)
 
@@ -110,6 +117,9 @@ class ContactInfo(models.Model):
     instagram_link = models.URLField(blank=True, null=True)
     telegram_link = models.URLField(blank=True, null=True)
     is_active = models.BooleanField(default=False)
+
+    objects = models.Manager() # Default manager
+    active_objects = ActiveSingletonManager() # Custom manager for active instances
 
     def save(self, *args, **kwargs):
         if self.is_active:
