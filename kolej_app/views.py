@@ -1,12 +1,17 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
-from .models import HeroSection, Profession, News, AboutUs, Advantage, ContactInfo
+from .models import HeroSection, Profession, News, AboutUs, Advantage, ContactInfo, ProfessionCategory
 from .forms import RegistrationForm
 
 def index(request):
     hero_section = HeroSection.objects.first()
-    modern_professions = Profession.objects.filter(category=Profession.MODERN)
-    technical_professions = Profession.objects.filter(category=Profession.TECHNICAL)
+    
+    # Fetch categories
+    modern_category = ProfessionCategory.objects.get(name='Modern')
+    technical_category = ProfessionCategory.objects.get(name='Technical')
+
+    modern_professions = Profession.objects.filter(category=modern_category)
+    technical_professions = Profession.objects.filter(category=technical_category)
     latest_news = News.objects.all()[:3]  # Get the 3 latest news articles
     context = {
         'hero_section': hero_section,
@@ -33,8 +38,12 @@ def contact(request):
     return render(request, 'kolej_app/contact.html', context)
 
 def courses(request):
-    modern_professions = Profession.objects.filter(category=Profession.MODERN)
-    technical_professions = Profession.objects.filter(category=Profession.TECHNICAL)
+    # Fetch categories
+    modern_category = ProfessionCategory.objects.get(name='Modern')
+    technical_category = ProfessionCategory.objects.get(name='Technical')
+
+    modern_professions = Profession.objects.filter(category=modern_category)
+    technical_professions = Profession.objects.filter(category=technical_category)
     context = {
         'modern_professions': modern_professions,
         'technical_professions': technical_professions
