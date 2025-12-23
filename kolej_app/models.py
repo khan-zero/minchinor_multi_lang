@@ -53,6 +53,14 @@ class News(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.title)
+        
+        # Ensure slug uniqueness
+        original_slug = self.slug
+        num = 1
+        while News.objects.filter(slug=self.slug).exists():
+            self.slug = f"{original_slug}-{num}"
+            num += 1
+
         super().save(*args, **kwargs)
 
     def __str__(self):
