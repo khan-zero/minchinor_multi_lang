@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from kolej_app.models import HeroSection, Profession, News, AboutUs, Advantage, ContactInfo
+from kolej_app.models import HeroSection, Profession, News, AboutUs, Advantage, ContactInfo, ProfessionCategory
 
 class DashboardUserCreationForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
@@ -58,7 +58,23 @@ class HeroSectionForm(forms.ModelForm):
             },
         }
 
+class ProfessionCategoryForm(forms.ModelForm):
+    class Meta:
+        model = ProfessionCategory
+        fields = '__all__'
+        labels = {
+            'name': "Kategoriya nomi",
+            'slug': "Slug",
+        }
+        error_messages = {
+            'name': {
+                'required': "Kategoriya nomini kiritishingiz shart.",
+            },
+        }
+
 class ProfessionForm(forms.ModelForm):
+    category = forms.ModelChoiceField(queryset=ProfessionCategory.objects.all(), empty_label="Kategoriyani tanlang")
+
     class Meta:
         model = Profession
         fields = '__all__'

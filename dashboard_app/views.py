@@ -6,10 +6,10 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
 from .forms import (
     DashboardUserCreationForm, HeroSectionForm, ProfessionForm, NewsForm,
-    AboutUsForm, AdvantageForm, ContactInfoForm
+    AboutUsForm, AdvantageForm, ContactInfoForm, ProfessionCategoryForm
 )
 from kolej_app.models import (
-    HeroSection, Profession, News, AboutUs, Advantage, ContactInfo, Registration
+    HeroSection, Profession, News, AboutUs, Advantage, ContactInfo, Registration, ProfessionCategory
 )
 
 def dashboard_login(request):
@@ -147,6 +147,50 @@ def profession_delete(request, pk):
         messages.success(request, "Yo'nalish muvaffaqiyatli o'chirildi!")
         return redirect('dashboard:profession_list')
     return render(request, 'dashboard_app/profession_confirm_delete.html', {'profession': profession})
+
+# ProfessionCategory Views
+@login_required
+def profession_category_list(request):
+    categories = ProfessionCategory.objects.all()
+    return render(request, 'dashboard_app/profession_category_list.html', {'categories': categories})
+
+@login_required
+def profession_category_create(request):
+    if request.method == 'POST':
+        form = ProfessionCategoryForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Mutaxassislik kategoriyasi muvaffaqiyatli yaratildi!")
+            return redirect('dashboard:profession_category_list')
+        else:
+            messages.error(request, "Mutaxassislik kategoriyasini yaratishda xatolik yuz berdi.")
+    else:
+        form = ProfessionCategoryForm()
+    return render(request, 'dashboard_app/profession_category_form.html', {'form': form})
+
+@login_required
+def profession_category_update(request, pk):
+    category = get_object_or_404(ProfessionCategory, pk=pk)
+    if request.method == 'POST':
+        form = ProfessionCategoryForm(request.POST, instance=category)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Mutaxassislik kategoriyasi muvaffaqiyatli yangilandi!")
+            return redirect('dashboard:profession_category_list')
+        else:
+            messages.error(request, "Mutaxassislik kategoriyasini yangilashda xatolik yuz berdi.")
+    else:
+        form = ProfessionCategoryForm(instance=category)
+    return render(request, 'dashboard_app/profession_category_form.html', {'form': form})
+
+@login_required
+def profession_category_delete(request, pk):
+    category = get_object_or_404(ProfessionCategory, pk=pk)
+    if request.method == 'POST':
+        category.delete()
+        messages.success(request, "Mutaxassislik kategoriyasi muvaffaqiyatli o'chirildi!")
+        return redirect('dashboard:profession_category_list')
+    return render(request, 'dashboard_app/profession_category_confirm_delete.html', {'category': category})
 
 # News Views
 @login_required
@@ -329,3 +373,47 @@ def contact_info_delete(request, pk):
 def registration_list(request):
     registrations = Registration.objects.all()
     return render(request, 'dashboard_app/registration_list.html', {'registrations': registrations})
+
+# ProfessionCategory Views
+@login_required
+def profession_category_list(request):
+    categories = ProfessionCategory.objects.all()
+    return render(request, 'dashboard_app/profession_category_list.html', {'categories': categories})
+
+@login_required
+def profession_category_create(request):
+    if request.method == 'POST':
+        form = ProfessionCategoryForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Mutaxassislik kategoriyasi muvaffaqiyatli yaratildi!")
+            return redirect('dashboard:profession_category_list')
+        else:
+            messages.error(request, "Mutaxassislik kategoriyasini yaratishda xatolik yuz berdi.")
+    else:
+        form = ProfessionCategoryForm()
+    return render(request, 'dashboard_app/profession_category_form.html', {'form': form})
+
+@login_required
+def profession_category_update(request, pk):
+    category = get_object_or_404(ProfessionCategory, pk=pk)
+    if request.method == 'POST':
+        form = ProfessionCategoryForm(request.POST, instance=category)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Mutaxassislik kategoriyasi muvaffaqiyatli yangilandi!")
+            return redirect('dashboard:profession_category_list')
+        else:
+            messages.error(request, "Mutaxassislik kategoriyasini yangilashda xatolik yuz berdi.")
+    else:
+        form = ProfessionCategoryForm(instance=category)
+    return render(request, 'dashboard_app/profession_category_form.html', {'form': form})
+
+@login_required
+def profession_category_delete(request, pk):
+    category = get_object_or_404(ProfessionCategory, pk=pk)
+    if request.method == 'POST':
+        category.delete()
+        messages.success(request, "Mutaxassislik kategoriyasi muvaffaqiyatli o'chirildi!")
+        return redirect('dashboard:profession_category_list')
+    return render(request, 'dashboard_app/profession_category_confirm_delete.html', {'category': category})

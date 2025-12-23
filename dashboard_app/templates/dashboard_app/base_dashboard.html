@@ -83,8 +83,11 @@
             <a href="{% url 'dashboard:hero_section_list' %}" class="{% if 'hero_section' in request.resolver_match.view_name %}active{% endif %}">
                 <i class="fas fa-images mr-3"></i> Hero Sections
             </a>
-            <a href="{% url 'dashboard:profession_list' %}" class="{% if 'profession' in request.resolver_match.view_name %}active{% endif %}">
+            <a href="{% url 'dashboard:profession_list' %}" class="{% if 'profession_list' in request.resolver_match.view_name or 'profession_create' in request.resolver_match.view_name or 'profession_update' in request.resolver_match.view_name or 'profession_delete' in request.resolver_match.view_name %}active{% endif %}">
                 <i class="fas fa-graduation-cap mr-3"></i> Yo'nalishlar
+            </a>
+            <a href="{% url 'dashboard:profession_category_list' %}" class="{% if 'profession_category' in request.resolver_match.view_name %}active{% endif %}">
+                <i class="fas fa-tags mr-3"></i> Mutaxassislik Kategoriyalari
             </a>
             <a href="{% url 'dashboard:news_list' %}" class="{% if 'news' in request.resolver_match.view_name %}active{% endif %}">
                 <i class="fas fa-newspaper mr-3"></i> Yangiliklar

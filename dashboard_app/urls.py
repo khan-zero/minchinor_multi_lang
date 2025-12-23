@@ -22,6 +22,12 @@ urlpatterns = [
     path('professions/<int:pk>/update/', views.profession_update, name='profession_update'),
     path('professions/<int:pk>/delete/', views.profession_delete, name='profession_delete'),
 
+    # ProfessionCategory URLs
+    path('profession-categories/', views.profession_category_list, name='profession_category_list'),
+    path('profession-categories/create/', views.profession_category_create, name='profession_category_create'),
+    path('profession-categories/<int:pk>/update/', views.profession_category_update, name='profession_category_update'),
+    path('profession-categories/<int:pk>/delete/', views.profession_category_delete, name='profession_category_delete'),
+
     # News URLs
     path('news/', views.news_list, name='news_list'),
     path('news/create/', views.news_create, name='news_create'),

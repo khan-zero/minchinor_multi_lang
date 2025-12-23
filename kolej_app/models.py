@@ -15,22 +15,27 @@ class HeroSection(models.Model):
         verbose_name = "Hero Section"
         verbose_name_plural = "Hero Sections"
 
-class Profession(models.Model):
-    MODERN = 'modern'
-    TECHNICAL = 'technical'
-    CATEGORY_CHOICES = [
-        (MODERN, 'Modern'),
-        (TECHNICAL, 'Technical'),
-    ]
+class ProfessionCategory(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    slug = models.SlugField(max_length=100, unique=True, blank=True)
 
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        verbose_name = "Profession Category"
+        verbose_name_plural = "Profession Categories"
+
+class Profession(models.Model):
     title = models.CharField(max_length=100)
     description = models.TextField()
     icon = models.CharField(max_length=10)
-    category = models.CharField(
-        max_length=10,
-        choices=CATEGORY_CHOICES,
-        default=MODERN,
-    )
+    category = models.ForeignKey(ProfessionCategory, on_delete=models.CASCADE, related_name='professions')
 
     def __str__(self):
         return self.title
