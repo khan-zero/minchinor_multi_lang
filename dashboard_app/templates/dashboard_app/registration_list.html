@@ -1,13 +1,14 @@
 {% extends 'dashboard_app/base_dashboard.html' %}
+{% load i18n %}
 
-{% block title %}Ro'yxatdan O'tganlar{% endblock %}
+{% block title %}{% trans "Ro'yxatdan O'tganlar" %}{% endblock %}
 
-{% block page_title %}Ro'yxatdan O'tganlar{% endblock %}
+{% block page_title %}{% trans "Ro'yxatdan O'tganlar" %}{% endblock %}
 
 {% block content %}
 <div class="bg-white p-6 rounded-lg shadow-md">
     <div class="flex justify-between items-center mb-6">
-        <h2 class="text-xl font-semibold text-gray-800">Barcha Ro'yxatdan O'tganlar</h2>
+        <h2 class="text-xl font-semibold text-gray-800">{% trans "Barcha Ro'yxatdan O'tganlar" %}</h2>
     </div>
 
     {% if registrations %}
@@ -15,11 +16,11 @@
         <table class="min-w-full bg-white">
             <thead>
                 <tr>
-                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">ID</th>
-                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">To'liq Ism</th>
-                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Telefon Raqami</th>
-                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Email</th>
-                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Ro'yxatdan O'tgan Sana</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">{% trans "ID" %}</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">{% trans "To'liq Ism" %}</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">{% trans "Telefon Raqami" %}</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">{% trans "Email" %}</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">{% trans "Ro'yxatdan O'tgan Sana" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -36,7 +37,7 @@
         </table>
     </div>
     {% else %}
-    <p class="text-gray-600">Hozircha hech qanday ro'yxatdan o'tganlar mavjud emas.</p>
+    <p class="text-gray-600">{% trans "Hozircha hech qanday ro'yxatdan o'tganlar mavjud emas." %}</p>
     {% endif %}
 </div>
 {% endblock %}

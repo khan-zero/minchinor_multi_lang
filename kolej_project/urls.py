@@ -18,12 +18,18 @@ from django.contrib import admin
 from django.urls import include, path
 from django.conf import settings
 from django.conf.urls.static import static
+from django.conf.urls.i18n import i18n_patterns
+from kolej_app.views import set_language
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('set-language/<str:language_code>/', set_language, name='set_language'),
+]
+
+urlpatterns += i18n_patterns(
     path('', include('kolej_app.urls')),
     path('secret-dashboard/', include('dashboard_app.urls')),
-]
+)
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

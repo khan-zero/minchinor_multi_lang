@@ -1,10 +1,11 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="{{ request.LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Dashboard{% endblock %}</title>
+    <title>{% block title %}{% trans "Dashboard" %}{% endblock %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -74,46 +75,46 @@
 <body class="bg-gray-100">
     <div class="sidebar shadow-lg">
         <div class="px-6 mb-8">
-            <h2 class="text-2xl font-bold text-white">Admin Panel</h2>
+            <h2 class="text-2xl font-bold text-white">{% trans "Admin Panel" %}</h2>
         </div>
         <nav>
             <a href="{% url 'dashboard:dashboard_home' %}" class="{% if request.resolver_match.view_name == 'dashboard:dashboard_home' %}active{% endif %}">
-                <i class="fas fa-home mr-3"></i> Bosh Sahifa
+                <i class="fas fa-home mr-3"></i> {% trans "Bosh Sahifa" %}
             </a>
             <a href="{% url 'dashboard:hero_section_list' %}" class="{% if 'hero_section' in request.resolver_match.view_name %}active{% endif %}">
-                <i class="fas fa-images mr-3"></i> Hero Sections
+                <i class="fas fa-images mr-3"></i> {% trans "Hero Sections" %}
             </a>
             <a href="{% url 'dashboard:profession_list' %}" class="{% if 'profession_list' in request.resolver_match.view_name or 'profession_create' in request.resolver_match.view_name or 'profession_update' in request.resolver_match.view_name or 'profession_delete' in request.resolver_match.view_name %}active{% endif %}">
-                <i class="fas fa-graduation-cap mr-3"></i> Yo'nalishlar
+                <i class="fas fa-graduation-cap mr-3"></i> {% trans "Yo'nalishlar" %}
             </a>
             <a href="{% url 'dashboard:profession_category_list' %}" class="{% if 'profession_category' in request.resolver_match.view_name %}active{% endif %}">
-                <i class="fas fa-tags mr-3"></i> Mutaxassislik Kategoriyalari
+                <i class="fas fa-tags mr-3"></i> {% trans "Mutaxassislik Kategoriyalari" %}
             </a>
             <a href="{% url 'dashboard:news_list' %}" class="{% if 'news' in request.resolver_match.view_name %}active{% endif %}">
-                <i class="fas fa-newspaper mr-3"></i> Yangiliklar
+                <i class="fas fa-newspaper mr-3"></i> {% trans "Yangiliklar" %}
             </a>
             <a href="{% url 'dashboard:about_us_list' %}" class="{% if 'about_us' in request.resolver_match.view_name %}active{% endif %}">
-                <i class="fas fa-info-circle mr-3"></i> Biz haqimizda
+                <i class="fas fa-info-circle mr-3"></i> {% trans "Biz haqimizda" %}
             </a>
             <a href="{% url 'dashboard:advantage_list' %}" class="{% if 'advantage' in request.resolver_match.view_name %}active{% endif %}">
-                <i class="fas fa-star mr-3"></i> Afzalliklar
+                <i class="fas fa-star mr-3"></i> {% trans "Afzalliklar" %}
             </a>
             <a href="{% url 'dashboard:contact_info_list' %}" class="{% if 'contact_info' in request.resolver_match.view_name %}active{% endif %}">
-                <i class="fas fa-address-book mr-3"></i> Bog'lanish
+                <i class="fas fa-address-book mr-3"></i> {% trans "Bog'lanish" %}
             </a>
             <a href="{% url 'dashboard:registration_list' %}" class="{% if 'registration' in request.resolver_match.view_name %}active{% endif %}">
-                <i class="fas fa-user-check mr-3"></i> Ro'yxatdan o'tganlar
+                <i class="fas fa-user-check mr-3"></i> {% trans "Ro'yxatdan o'tganlar" %}
             </a>
             {% if user.is_superuser %}
             <a href="{% url 'dashboard:user_list' %}" class="{% if 'user_list' in request.resolver_match.view_name %}active{% endif %}">
-                <i class="fas fa-users mr-3"></i> Foydalanuvchilar
+                <i class="fas fa-users mr-3"></i> {% trans "Foydalanuvchilar" %}
             </a>
             <a href="{% url 'dashboard:create_dashboard_user' %}" class="{% if request.resolver_match.view_name == 'dashboard:create_dashboard_user' %}active{% endif %}">
-                <i class="fas fa-user-plus mr-3"></i> Foydalanuvchi yaratish
+                <i class="fas fa-user-plus mr-3"></i> {% trans "Foydalanuvchi yaratish" %}
             </a>
             {% endif %}
             <a href="{% url 'dashboard:dashboard_logout' %}" class="">
-                <i class="fas fa-sign-out-alt mr-3"></i> Chiqish
+                <i class="fas fa-sign-out-alt mr-3"></i> {% trans "Chiqish" %}
             </a>
         </nav>
     </div>
@@ -122,7 +123,7 @@
         <header class="flex justify-between items-center bg-white p-6 rounded-lg shadow-md mb-6">
             <h1 class="text-2xl font-semibold text-gray-800">{% block page_title %}{% endblock %}</h1>
             <div>
-                <span class="text-gray-600">Xush kelibsiz, {{ user.username }}</span>
+                <span class="text-gray-600">{% trans "Xush kelibsiz" %}, {{ user.username }}</span>
             </div>
         </header>
 

@@ -1,14 +1,15 @@
 {% extends 'dashboard_app/base_dashboard.html' %}
+{% load i18n %}
 
-{% block title %}Afzalliklar{% endblock %}
+{% block title %}{% trans "Afzalliklar" %}{% endblock %}
 
-{% block page_title %}Afzalliklar{% endblock %}
+{% block page_title %}{% trans "Afzalliklar" %}{% endblock %}
 
 {% block content %}
 <div class="bg-white p-6 rounded-lg shadow-md">
     <div class="flex justify-between items-center mb-6">
-        <h2 class="text-xl font-semibold text-gray-800">Barcha Afzalliklar</h2>
-        <a href="{% url 'dashboard:advantage_create' %}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md transition-colors duration-300">Yangi Afzallik Qo'shish</a>
+        <h2 class="text-xl font-semibold text-gray-800">{% trans "Barcha Afzalliklar" %}</h2>
+        <a href="{% url 'dashboard:advantage_create' %}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md transition-colors duration-300">{% trans "Yangi Afzallik Qo'shish" %}</a>
     </div>
 
     {% if advantages %}
@@ -16,9 +17,9 @@
         <table class="min-w-full bg-white">
             <thead>
                 <tr>
-                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">ID</th>
-                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Sarlavha</th>
-                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Amallar</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">{% trans "ID" %}</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">{% trans "Sarlavha" %}</th>
+                    <th class="py-2 px-4 border-b border-gray-200 bg-gray-50 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">{% trans "Amallar" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -27,8 +28,8 @@
                     <td class="py-2 px-4 border-b border-gray-200">{{ advantage.pk }}</td>
                     <td class="py-2 px-4 border-b border-gray-200">{{ advantage.title }}</td>
                     <td class="py-2 px-4 border-b border-gray-200">
-                        <a href="{% url 'dashboard:advantage_update' pk=advantage.pk %}" class="text-blue-600 hover:text-blue-900 mr-3">Tahrirlash</a>
-                        <a href="{% url 'dashboard:advantage_delete' pk=advantage.pk %}" class="text-red-600 hover:text-red-900">O'chirish</a>
+                        <a href="{% url 'dashboard:advantage_update' pk=advantage.pk %}" class="text-blue-600 hover:text-blue-900 mr-3">{% trans "Tahrirlash" %}</a>
+                        <a href="{% url 'dashboard:advantage_delete' pk=advantage.pk %}" class="text-red-600 hover:text-red-900">{% trans "O'chirish" %}</a>
                     </td>
                 </tr>
                 {% endfor %}
@@ -36,7 +37,8 @@
         </table>
     </div>
     {% else %}
-    <p class="text-gray-600">Hozircha hech qanday afzallik mavjud emas.</p>
+    <p class="text-gray-600">{% trans "Hozircha hech qanday afzallik mavjud emas." %}</p>
     {% endif %}
 </div>
 {% endblock %}
+

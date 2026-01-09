@@ -1,11 +1,12 @@
 {% extends 'dashboard_app/base_dashboard.html' %}
+{% load i18n %}
 
 {% block title %}
-    {% if form.instance.pk %}Yangilikni tahrirlash{% else %}Yangilik yaratish{% endif %}
+    {% if form.instance.pk %}{% trans "Yangilikni tahrirlash" %}{% else %}{% trans "Yangilik yaratish" %}{% endif %}
 {% endblock %}
 
 {% block page_title %}
-    {% if form.instance.pk %}Yangilikni tahrirlash{% else %}Yangilik yaratish{% endif %}
+    {% if form.instance.pk %}{% trans "Yangilikni tahrirlash" %}{% else %}{% trans "Yangilik yaratish" %}{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -14,7 +15,7 @@
         {% csrf_token %}
         {% for field in form %}
             <div>
-                <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ field.label }}:</label>
+                <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700">{% trans field.label %}:</label>
                 <div class="mt-1">
                     {{ field }}
                 </div>
@@ -24,9 +25,9 @@
             </div>
         {% endfor %}
         <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md transition-colors duration-300">
-            {% if form.instance.pk %}Yangilash{% else %}Yaratish{% endif %}
+            {% if form.instance.pk %}{% trans "Yangilash" %}{% else %}{% trans "Yaratish" %}{% endif %}
         </button>
-        <a href="{% url 'dashboard:news_list' %}" class="ml-4 text-gray-600 hover:text-gray-900">Bekor qilish</a>
+        <a href="{% url 'dashboard:news_list' %}" class="ml-4 text-gray-600 hover:text-gray-900">{% trans "Bekor qilish" %}</a>
     </form>
 </div>
 {% endblock %}

@@ -1,18 +1,40 @@
-from django.shortcuts import render, get_object_or_404, redirect
+from django.shortcuts import render, get_object_or_404, redirect, get_list_or_404
 from django.contrib import messages
 from .models import HeroSection, Profession, News, AboutUs, Advantage, ContactInfo, ProfessionCategory
 from .forms import RegistrationForm
+from django.utils.translation import activate, get_language
+from django.conf import settings
+from django.urls import reverse
+
+def set_language(request, language_code):
+    if language_code in [lang[0] for lang in settings.LANGUAGES]:
+        activate(language_code)
+        request.session['django_language'] = language_code
+    
+    # Redirect always to the home page of the selected language
+    # reverse will correctly prepend the language code due to i18n_patterns and activate()
+    return redirect(reverse('kolej_app:index'))
+
+
+def _get_professions_by_category(category_name):
+    """
+    Fetches a list of professions for a given category name.
+    """
+    category = get_object_or_404(ProfessionCategory, name=category_name)
+    return Profession.objects.filter(category=category)
 
 def index(request):
     hero_section = HeroSection.objects.first()
     
-    # Fetch categories
-    modern_category = ProfessionCategory.objects.get(name='Modern')
-    technical_category = ProfessionCategory.objects.get(name='Technical')
+    try:
+        modern_professions = _get_professions_by_category('Modern')
+        technical_professions = _get_professions_by_category('Technical')
+    except ProfessionCategory.DoesNotExist:
+        modern_professions = []
+        technical_professions = []
+        messages.error(request, "Profession categories not found.")
 
-    modern_professions = Profession.objects.filter(category=modern_category)
-    technical_professions = Profession.objects.filter(category=technical_category)
-    latest_news = News.objects.all()[:3]  # Get the 3 latest news articles
+    latest_news = News.objects.all()[:3]
     context = {
         'hero_section': hero_section,
         'modern_professions': modern_professions,
@@ -38,17 +60,20 @@ def contact(request):
     return render(request, 'kolej_app/contact.html', context)
 
 def courses(request):
-    # Fetch categories
-    modern_category = ProfessionCategory.objects.get(name='Modern')
-    technical_category = ProfessionCategory.objects.get(name='Technical')
-
-    modern_professions = Profession.objects.filter(category=modern_category)
-    technical_professions = Profession.objects.filter(category=technical_category)
+    try:
+        modern_professions = _get_professions_by_category('Modern')
+        technical_professions = _get_professions_by_category('Technical')
+    except ProfessionCategory.DoesNotExist:
+        modern_professions = []
+        technical_professions = []
+        messages.error(request, "Profession categories not found.")
+        
     context = {
         'modern_professions': modern_professions,
         'technical_professions': technical_professions
     }
     return render(request, 'kolej_app/courses.html', context)
+
 
 def news_list(request):
     news = News.objects.all()

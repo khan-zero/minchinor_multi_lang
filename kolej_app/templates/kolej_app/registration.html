@@ -1,14 +1,15 @@
 {% extends 'kolej_app/base.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block title %}Ro'yxatdan O'tish - Quva tumani Politexnikumi{% endblock %}
+{% block title %}{% trans "Ro'yxatdan O'tish" %} - {% trans "Quva tumani Politexnikumi" %}{% endblock %}
 
 {% block content %}
     <main class="py-20 sm:py-28">
         <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
-                <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">Ro'yxatdan O'tish</h1>
-                <p class="mt-4 text-xl text-gray-500">Kollejimizga qabul uchun ro'yxatdan o'ting. Biz siz bilan tez orada bog'lanamiz.</p>
+                <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">{% trans "Ro'yxatdan O'tish" %}</h1>
+                <p class="mt-4 text-xl text-gray-500">{% trans "Kollejimizga qabul uchun ro'yxatdan o'ting. Biz siz bilan tez orada bog'lanamiz." %}</p>
             </div>
 
             <div class="mt-16 bg-white p-8 rounded-2xl shadow-lg shadow-gray-200/50">
@@ -22,7 +23,7 @@
                 <form method="post" class="space-y-6">
                     {% csrf_token %}
                     <div>
-                        <label for="id_full_name" class="block text-sm font-medium text-gray-700">{{ form.full_name.label }}</label>
+                        <label for="id_full_name" class="block text-sm font-medium text-gray-700">{% trans form.full_name.label %}</label>
                         <div class="mt-1">
                             {{ form.full_name }}
                         </div>
@@ -31,7 +32,7 @@
                         {% endif %}
                     </div>
                     <div>
-                        <label for="id_phone_number" class="block text-sm font-medium text-gray-700">{{ form.phone_number.label }}</label>
+                        <label for="id_phone_number" class="block text-sm font-medium text-gray-700">{% trans form.phone_number.label %}</label>
                         <div class="mt-1">
                             {{ form.phone_number }}
                         </div>
@@ -40,7 +41,7 @@
                         {% endif %}
                     </div>
                     <div>
-                        <label for="id_email" class="block text-sm font-medium text-gray-700">{{ form.email.label }}</label>
+                        <label for="id_email" class="block text-sm font-medium text-gray-700">{% trans form.email.label %}</label>
                         <div class="mt-1">
                             {{ form.email }}
                         </div>
@@ -49,7 +50,7 @@
                         {% endif %}
                     </div>
                     <div>
-                        <label for="id_message" class="block text-sm font-medium text-gray-700">{{ form.message.label }}</label>
+                        <label for="id_message" class="block text-sm font-medium text-gray-700">{% trans form.message.label %}</label>
                         <div class="mt-1">
                             {{ form.message }}
                         </div>
@@ -58,7 +59,7 @@
                         {% endif %}
                     </div>
                     <div>
-                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-300 ease-in-out">Ro'yxatdan o'tish</button>
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-300 ease-in-out">{% trans "Ro'yxatdan o'tish" %}</button>
                     </div>
                 </form>
             </div>

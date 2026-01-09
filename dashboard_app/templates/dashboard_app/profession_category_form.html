@@ -1,11 +1,14 @@
 {% extends 'dashboard_app/base_dashboard.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block title %}Kategoriya {{ form.instance.pk|yesno:"Tahrirlash,Yaratish" }}{% endblock %}
+{% block title %}{% trans "Kategoriya" %} {{ form.instance.pk|yesno:"Tahrirlash,Yaratish" }}{% endblock %}
+
+{% block page_title %}{% trans "Mutaxassislik Kategoriyasi" %} {{ form.instance.pk|yesno:"Tahrirlash,Yaratish" }}{% endblock %}
 
 {% block content %}
 <div class="container mx-auto px-4 py-8">
-    <h1 class="text-3xl font-bold text-gray-800 mb-6">Mutaxassislik Kategoriyasi {{ form.instance.pk|yesno:"Tahrirlash,Yaratish" }}</h1>
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">{% trans "Mutaxassislik Kategoriyasi" %} {{ form.instance.pk|yesno:"Tahrirlash,Yaratish" }}</h1>
     
     {% if messages %}
         <div class="mb-4">
@@ -21,22 +24,22 @@
         <form method="post">
             {% csrf_token %}
             <div class="mb-4">
-                <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ form.name.label }}:</label>
+                <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-700">{% trans form.name.label %}:</label>
                 {{ form.name }}
                 {% if form.name.errors %}
                     <ul class="errorlist text-red-600 text-sm mt-1">{% for error in form.name.errors %}<li>{{ error }}</li>{% endfor %}</ul>
                 {% endif %}
             </div>
             <div class="mb-4">
-                <label for="{{ form.slug.id_for_label }}" class="block text-sm font-medium text-gray-700">{{ form.slug.label }}:</label>
+                <label for="{{ form.slug.id_for_label }}" class="block text-sm font-medium text-gray-700">{% trans form.slug.label %}:</label>
                 {{ form.slug }}
                 {% if form.slug.errors %}
                     <ul class="errorlist text-red-600 text-sm mt-1">{% for error in form.slug.errors %}<li>{{ error }}</li>{% endfor %}</ul>
                 {% endif %}
             </div>
             <div class="flex items-center justify-between">
-                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300">Saqlash</button>
-                <a href="{% url 'dashboard:profession_category_list' %}" class="text-gray-600 hover:text-gray-900">Bekor qilish</a>
+                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300">{% trans "Saqlash" %}</button>
+                <a href="{% url 'dashboard:profession_category_list' %}" class="text-gray-600 hover:text-gray-900">{% trans "Bekor qilish" %}</a>
             </div>
         </form>
     </div>

@@ -1,17 +1,18 @@
 {% extends 'dashboard_app/base_dashboard.html' %}
+{% load i18n %}
 
-{% block title %}Hero Sectionni o'chirish{% endblock %}
+{% block title %}{% trans "Hero Sectionni o'chirish" %}{% endblock %}
 
-{% block page_title %}Hero Sectionni o'chirish{% endblock %}
+{% block page_title %}{% trans "Hero Sectionni o'chirish" %}{% endblock %}
 
 {% block content %}
 <div class="bg-white p-6 rounded-lg shadow-md w-full max-w-md mx-auto text-center">
-    <h2 class="text-xl font-semibold text-gray-800 mb-4">Siz "{{ hero_section.title }}" Hero Sectionni o'chirishga ishonchingiz komilmi?</h2>
-    <p class="text-gray-600 mb-6">Bu amalni qaytarib bo'lmaydi.</p>
+    <h2 class="text-xl font-semibold text-gray-800 mb-4">{% blocktrans %}Siz "{{ hero_section.title }}" Hero Sectionni o'chirishga ishonchingiz komilmi?{% endblocktrans %}</h2>
+    <p class="text-gray-600 mb-6">{% trans "Bu amalni qaytarib bo'lmaydi." %}</p>
     <form method="post">
         {% csrf_token %}
-        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-md transition-colors duration-300">O'chirish</button>
-        <a href="{% url 'dashboard:hero_section_list' %}" class="ml-4 text-gray-600 hover:text-gray-900">Bekor qilish</a>
+        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-md transition-colors duration-300">{% trans "O'chirish" %}</button>
+        <a href="{% url 'dashboard:hero_section_list' %}" class="ml-4 text-gray-600 hover:text-gray-900">{% trans "Bekor qilish" %}</a>
     </form>
 </div>
 {% endblock %}

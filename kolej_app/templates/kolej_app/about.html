@@ -1,21 +1,22 @@
 {% extends 'kolej_app/base.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block title %}Biz haqimizda - Quva tumani Politexnikumi{% endblock %}
+{% block title %}{% trans "Biz haqimizda" %} - {% trans "Quva tumani Politexnikumi" %}{% endblock %}
 
 {% block content %}
     <main class="py-20 sm:py-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
-                <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">Biz haqimizda</h1>
-                <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">Quva tumani Politexnikumi - kelajak kasblarini o'rgatuvchi zamonaviy ta'lim maskani.</p>
+                <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">{% trans "Biz haqimizda" %}</h1>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">{% trans "Quva tumani Politexnikumi - kelajak kasblarini o'rgatuvchi zamonaviy ta'lim maskani." %}</p>
             </div>
 
             {% if about_us_content %}
             <div class="mt-20 grid md:grid-cols-2 gap-12 items-center">
                 <div>
                     {% if about_us_content.image %}
-                        <img src="{{ about_us_content.image.url }}" alt="Kollej binosi" class="rounded-2xl shadow-2xl shadow-gray-300">
+                        <img src="{{ about_us_content.image.url }}" alt="{% trans 'Kollej binosi' %}" class="rounded-2xl shadow-2xl shadow-gray-300">
                     {% endif %}
                 </div>
                 <div>
@@ -27,7 +28,7 @@
 
             {% if advantages %}
             <div class="mt-20 text-center">
-                <h2 class="text-3xl font-extrabold text-gray-900">Bizning Afzalliklarimiz</h2>
+                <h2 class="text-3xl font-extrabold text-gray-900">{% trans "Bizning Afzalliklarimiz" %}</h2>
                 <div class="mt-12 grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                     {% for advantage in advantages %}
                     <div class="bg-white p-8 rounded-2xl shadow-lg shadow-gray-200/50 transform hover:-translate-y-2 transition-all duration-300 ease-in-out">

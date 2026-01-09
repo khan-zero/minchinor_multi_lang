@@ -1,10 +1,11 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="{{ request.LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Quva tumani Politexnikumi{% endblock %}</title>
+    <title>{% block title %}{% trans "Quva tumani Politexnikumi" %}{% endblock %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         /* For smooth scrolling */
@@ -19,15 +20,27 @@
     <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <a href="{% url 'kolej_app:index' %}" class="text-xl font-bold text-gray-800">Quva tumani Politexnikumi</a>
-                
+                <a href="{% url 'kolej_app:index' %}" class="text-xl font-bold text-gray-800">{% trans "Quva tumani Politexnikumi" %}</a>
+
                 <nav class="hidden md:flex space-x-6 items-center">
-                    <a href="{% url 'kolej_app:index' %}" class="font-medium text-gray-500 hover:text-blue-600 transition-colors duration-300 ease-in-out">Bosh Sahifa</a>
-                    <a href="{% url 'kolej_app:courses' %}" class="font-medium text-gray-500 hover:text-blue-600 transition-colors duration-300 ease-in-out">Yo'nalishlar</a>
-                    <a href="{% url 'kolej_app:news_list' %}" class="font-medium text-gray-500 hover:text-blue-600 transition-colors duration-300 ease-in-out">Yangiliklar</a>
-                    <a href="{% url 'kolej_app:about' %}" class="font-medium text-gray-500 hover:text-blue-600 transition-colors duration-300 ease-in-out">Biz haqimizda</a>
-                    <a href="{% url 'kolej_app:contact' %}" class="font-medium text-gray-500 hover:text-blue-600 transition-colors duration-300 ease-in-out">Bog'lanish</a>
-                    <a href="{% url 'kolej_app:register' %}" class="ml-4 inline-flex items-center justify-center px-5 py-2 border border-transparent text-base font-medium rounded-lg text-white bg-orange-500 hover:bg-orange-600 transform hover:scale-105 transition-all duration-300 ease-in-out">Qabul</a>
+                    <a href="{% url 'kolej_app:index' %}" class="font-medium text-gray-500 hover:text-blue-600 transition-colors duration-300 ease-in-out">{% trans "Bosh Sahifa" %}</a>
+                    <a href="{% url 'kolej_app:courses' %}" class="font-medium text-gray-500 hover:text-blue-600 transition-colors duration-300 ease-in-out">{% trans "Yo'nalishlar" %}</a>
+                    <a href="{% url 'kolej_app:news_list' %}" class="font-medium text-gray-500 hover:text-blue-600 transition-colors duration-300 ease-in-out">{% trans "Yangiliklar" %}</a>
+                    <a href="{% url 'kolej_app:about' %}" class="font-medium text-gray-500 hover:text-blue-600 transition-colors duration-300 ease-in-out">{% trans "Biz haqimizda" %}</a>
+                    <a href="{% url 'kolej_app:contact' %}" class="font-medium text-gray-500 hover:text-blue-600 transition-colors duration-300 ease-in-out">{% trans "Bog'lanish" %}</a>
+                    <a href="{% url 'kolej_app:register' %}" class="ml-4 inline-flex items-center justify-center px-5 py-2 border border-transparent text-base font-medium rounded-lg text-white bg-orange-500 hover:bg-orange-600 transform hover:scale-105 transition-all duration-300 ease-in-out">{% trans "Qabul" %}</a>
+                    <div class="relative">
+                        <button id="lang-switcher" class="font-medium text-gray-500 hover:text-blue-600 transition-colors duration-300 ease-in-out">
+                            {% get_current_language as LANGUAGE_CODE %}
+                            {{ LANGUAGE_CODE|upper }}
+                        </button>
+                        <div id="lang-menu" class="hidden absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg">
+                            {% get_available_languages as LANGUAGES %}
+                            {% for lang_code, lang_name in LANGUAGES %}
+                            <a href="{% url 'set_language' lang_code %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">{{ lang_name }}</a>
+                            {% endfor %}
+                        </div>
+                    </div>
                 </nav>
 
                 <div class="md:hidden">
@@ -39,12 +52,12 @@
         </div>
         <div id="mobile-nav" class="hidden md:hidden bg-white border-t border-gray-200">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="{% url 'kolej_app:index' %}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">Bosh Sahifa</a>
-                <a href="{% url 'kolej_app:courses' %}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">Yo'nalishlar</a>
-                <a href="{% url 'kolej_app:news_list' %}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">Yangiliklar</a>
-                <a href="{% url 'kolej_app:about' %}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">Biz haqimizda</a>
-                <a href="{% url 'kolej_app:contact' %}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">Bog'lanish</a>
-                <a href="{% url 'kolej_app:register' %}" class="mt-2 block w-full text-center px-5 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-orange-500 hover:bg-orange-600">Qabul</a>
+                <a href="{% url 'kolej_app:index' %}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">{% trans "Bosh Sahifa" %}</a>
+                <a href="{% url 'kolej_app:courses' %}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">{% trans "Yo'nalishlar" %}</a>
+                <a href="{% url 'kolej_app:news_list' %}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">{% trans "Yangiliklar" %}</a>
+                <a href="{% url 'kolej_app:about' %}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">{% trans "Biz haqimizda" %}</a>
+                <a href="{% url 'kolej_app:contact' %}" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">{% trans "Bog'lanish" %}</a>
+                <a href="{% url 'kolej_app:register' %}" class="mt-2 block w-full text-center px-5 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-orange-500 hover:bg-orange-600">{% trans "Qabul" %}</a>
             </div>
         </div>
     </header>
@@ -57,38 +70,38 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="md:col-span-1">
-                    <h3 class="text-lg font-semibold text-white">Quva tumani Politexnikumi</h3>
+                    <h3 class="text-lg font-semibold text-white">{% trans "Quva tumani Politexnikumi" %}</h3>
                     <p class="mt-4 text-gray-400 text-sm">
-                        Bizning politexnikum yoshlarga zamonaviy va talabgir kasblarni o'rgatish orqali ularning kelajakdagi muvaffaqiyatli faoliyatiga zamin yaratishni maqsad qilgan. Sifatli ta'lim va amaliyot uyg'unligi.
+                        {% trans "Bizning politexnikum yoshlarga zamonaviy va talabgir kasblarni o'rgatish orqali ularning kelajakdagi muvaffaqiyatli faoliyatiga zamin yaratishni maqsad qilgan. Sifatli ta'lim va amaliyot uyg'unligi." %}
                     </p>
                 </div>
                 <div>
-                    <h3 class="text-lg font-semibold text-white">Tezkor Havolalar</h3>
+                    <h3 class="text-lg font-semibold text-white">{% trans "Tezkor Havolalar" %}</h3>
                     <ul class="mt-4 space-y-2">
-                        <li><a href="{% url 'kolej_app:index' %}" class="text-gray-400 hover:text-white transition-colors duration-300 ease-in-out">Bosh Sahifa</a></li>
-                        <li><a href="{% url 'kolej_app:courses' %}" class="text-gray-400 hover:text-white transition-colors duration-300 ease-in-out">Yo'nalishlar</a></li>
-                        <li><a href="{% url 'kolej_app:news_list' %}" class="text-gray-400 hover:text-white transition-colors duration-300 ease-in-out">Yangiliklar</a></li>
-                        <li><a href="{% url 'kolej_app:about' %}" class="text-gray-400 hover:text-white transition-colors duration-300 ease-in-out">Biz haqimizda</a></li>
-                        <li><a href="{% url 'kolej_app:contact' %}" class="text-gray-400 hover:text-white transition-colors duration-300 ease-in-out">Bog'lanish</a></li>
-                        <li><a href="{% url 'kolej_app:register' %}" class="text-gray-400 hover:text-white transition-colors duration-300 ease-in-out">Qabul</a></li>
+                        <li><a href="{% url 'kolej_app:index' %}" class="text-gray-400 hover:text-white transition-colors duration-300 ease-in-out">{% trans "Bosh Sahifa" %}</a></li>
+                        <li><a href="{% url 'kolej_app:courses' %}" class="text-gray-400 hover:text-white transition-colors duration-300 ease-in-out">{% trans "Yo'nalishlar" %}</a></li>
+                        <li><a href="{% url 'kolej_app:news_list' %}" class="text-gray-400 hover:text-white transition-colors duration-300 ease-in-out">{% trans "Yangiliklar" %}</a></li>
+                        <li><a href="{% url 'kolej_app:about' %}" class="text-gray-400 hover:text-white transition-colors duration-300 ease-in-out">{% trans "Biz haqimizda" %}</a></li>
+                        <li><a href="{% url 'kolej_app:contact' %}" class="text-gray-400 hover:text-white transition-colors duration-300 ease-in-out">{% trans "Bog'lanish" %}</a></li>
+                        <li><a href="{% url 'kolej_app:register' %}" class="text-gray-400 hover:text-white transition-colors duration-300 ease-in-out">{% trans "Qabul" %}</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-lg font-semibold text-white">Bog'lanish</h3>
+                    <h3 class="text-lg font-semibold text-white">{% trans "Bog'lanish" %}</h3>
                     <ul class="mt-4 space-y-2">
                         {% if contact_info %}
-                        <li><span class="text-gray-400">Manzil:</span> {{ contact_info.address }}</li>
-                        <li><span class="text-gray-400">Telefon:</span> <a href="tel:{{ contact_info.phone_number }}" class="hover:text-white">{{ contact_info.phone_number }}</a></li>
-                        <li><span class="text-gray-400">Email:</span> <a href="mailto:{{ contact_info.email }}" class="hover:text-white">{{ contact_info.email }}</a></li>
+                        <li><span class="text-gray-400">{% trans "Manzil" %}:</span> {{ contact_info.address }}</li>
+                        <li><span class="text-gray-400">{% trans "Telefon" %}:</span> <a href="tel:{{ contact_info.phone_number }}" class="hover:text-white">{{ contact_info.phone_number }}</a></li>
+                        <li><span class="text-gray-400">{% trans "Email" %}:</span> <a href="mailto:{{ contact_info.email }}" class="hover:text-white">{{ contact_info.email }}</a></li>
                         {% else %}
-                        <li><span class="text-gray-400">Manzil:</span> Farg'ona viloyati, Quva tumani, Mustaqillik ko'chasi, 5-uy</li>
-                        <li><span class="text-gray-400">Telefon:</span> <a href="tel:+998731234567" class="hover:text-white">+998 (73) 123-45-67</a></li>
-                        <li><span class="text-gray-400">Email:</span> <a href="mailto:info@qtp.uz" class="hover:text-white">info@qtp.uz</a></li>
+                        <li><span class="text-gray-400">{% trans "Manzil" %}:</span> {% trans "Farg'ona viloyati, Quva tumani, Mustaqillik ko'chasi, 5-uy" %}</li>
+                        <li><span class="text-gray-400">{% trans "Telefon" %}:</span> <a href="tel:+998731234567" class="hover:text-white">+998 (73) 123-45-67</a></li>
+                        <li><span class="text-gray-400">{% trans "Email" %}:</span> <a href="mailto:info@qtp.uz" class="hover:text-white">info@qtp.uz</a></li>
                         {% endif %}
                     </ul>
                 </div>
                 <div>
-                    <h3 class="text-lg font-semibold text-white">Ijtimoiy Tarmoqlar</h3>
+                    <h3 class="text-lg font-semibold text-white">{% trans "Ijtimoiy Tarmoqlar" %}</h3>
                     <div class="mt-4 flex space-x-4">
                         {% if contact_info.facebook_link %}
                         <a href="{{ contact_info.facebook_link }}" class="text-gray-400 hover:text-white transition-colors duration-300 ease-in-out"><i class="fab fa-facebook-f"></i> Facebook</a>
@@ -103,12 +116,16 @@
                 </div>
             </div>
             <div class="mt-12 border-t border-gray-700 pt-8 text-center">
-                <p class="text-gray-500">&copy; 2025 Quva tumani Politexnikumi. Barcha huquqlar himoyalangan.</p>
+                <p class="text-gray-500">{% blocktrans %}&copy; 2025 Quva tumani Politexnikumi. Barcha huquqlar himoyalangan.{% endblocktrans %}</p>
             </div>
         </div>
     </footer>
 
     <script src="{% static 'kolej_app/js/main.js' %}"></script>
-
+    <script>
+        document.getElementById('lang-switcher').addEventListener('click', function() {
+            document.getElementById('lang-menu').classList.toggle('hidden');
+        });
+    </script>
 </body>
 </html>
